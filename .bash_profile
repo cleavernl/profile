@@ -10,3 +10,5 @@ fi
 PATH=$PATH:$HOME/.local/bin:$HOME/bin
 
 export PATH
+
+. "$HOME/.local/share/../bin/env"

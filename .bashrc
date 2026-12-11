@@ -12,7 +12,7 @@ fi
 #  SETUP GLOBAL VARIABLES           #
 # --------------------------------- #
 
-export EDITOR=vimx
+#export EDITOR=vimx
 
 WORKING="${HOME}/working"
 TESTING="${HOME}/testing"
@@ -31,7 +31,7 @@ export LS_COLORS="di=94:ow=30;42:ln=1;33:or=31:ex=93"
 alias ls="ls --color"
 
 # used to identify color support
-export COLORTERM="truecolor"
+#export COLORTERM="truecolor"
 
 # make make not spit out so much text
 #export MAKEFLAGS="-s"
@@ -122,19 +122,22 @@ function set_prompt() {
   #(rgb 23 184 144)   # Mint
   #$(rgb 157 105 90)  # Redwood (Dull Orange / Brown)
 
-  HOSTCOLOR=$(rgb 255 243 0)          # Yellow
-  CURRENTDIRCOLOR=$(rgb 132 188 156)  # Cambridge Blue (Pale Green)
-  USERCOLOR=$(rgb 162 156 211)        # Wisteria (Misty Purple)
-  SEPERATIONCOLOR=$(rgb 125 130 128)  # Gray
-  BRANCHCOLOR="$SEPERATIONCOLOR"
-  RESETCOLOR=$(rgb "reset")           # Default
+  local HOSTCOLOR=$(rgb 255 243 0)          # Yellow
+  local CURRENTDIRCOLOR=$(rgb 132 188 156)  # Cambridge Blue (Pale Green)
+  local USERCOLOR=$(rgb 162 156 211)        # Wisteria (Misty Purple)
+  local SEPERATIONCOLOR=$(rgb 125 130 128)  # Gray
+  local BRANCHCOLOR="$SEPERATIONCOLOR"
+  local RESETCOLOR=$(rgb "reset")           # Default
 
   # Check to see if we are in a git repository
   BRANCHNAME="[$(git rev-parse --abbrev-ref HEAD 2> /dev/null)]"
   [[ $? -ne 0 ]] && BRANCHNAME=""
 
+  DISTROBOX_NAME=""
+  [[ -n "${CONTAINER_ID}" ]] && DISTROBOX_NAME="[${CONTAINER_ID}]"
+
   # Left-aligned prompt
-  PS1L="${USERCOLOR}\u${SEPERATIONCOLOR}@${HOSTCOLOR}\h${SEPERATIONCOLOR}:${BRANCHCOLOR}${BRANCHNAME}${CURRENTDIRCOLOR}\w/${RESETCOLOR}"
+  PS1L="${USERCOLOR}\u${SEPERATIONCOLOR}@${HOSTCOLOR}\h${SEPERATIONCOLOR}:${BRANCHCOLOR}${DISTROBOX_NAME}${BRANCHNAME}${CURRENTDIRCOLOR}\w/${RESETCOLOR}"
   # Right-aligned prompt
   PS1R="[\D{%H:%M}]"
   # Write the right side of the prompt, reset the cursor to the beginning, and write the left side of the prompt
@@ -175,8 +178,6 @@ function gnome-profile() {
 #  QUICK CDs                        #
 # --------------------------------- #
 
-alias working="cd ${WORKING}"
-alias work="cd ${WORKING}"
 alias testing="cd ${TESTING}"
 alias tst="cd ${TESTING}"
 alias ..="cd ../"
@@ -388,3 +389,5 @@ complete -F _podman_image_name_completion podman-here
 #  fi
 #}
 
+
+. "$HOME/.local/share/../bin/env"
